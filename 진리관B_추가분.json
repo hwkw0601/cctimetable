@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "SP27-a467b8aea4e0d5e6",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "금 09:00–10:50",
+    "slots": [
+      {
+        "d": "금",
+        "p": [
+          1,
+          2
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "금",
+        "start": "09:00",
+        "end": "10:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 2,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-30bce5d0ff195816",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "목 10:00–11:50",
+    "slots": [
+      {
+        "d": "목",
+        "p": [
+          2,
+          3
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "목",
+        "start": "10:00",
+        "end": "11:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 2,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-c5cacc9587cbf895",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "목 12:00–14:50",
+    "slots": [
+      {
+        "d": "목",
+        "p": [
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "목",
+        "start": "12:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-a0ba001daac93367",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "목 13:00–14:50",
+    "slots": [
+      {
+        "d": "목",
+        "p": [
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "목",
+        "start": "13:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 2,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-5251a6b4937e6a91",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "수 09:00–09:50",
+    "slots": [
+      {
+        "d": "수",
+        "p": [
+          1
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "수",
+        "start": "09:00",
+        "end": "09:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 1,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-a99915f7b1c6a585",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "월 13:00–14:50 / 수 14:00–14:50",
+    "slots": [
+      {
+        "d": "월",
+        "p": [
+          5,
+          6
+        ]
+      },
+      {
+        "d": "수",
+        "p": [
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "월",
+        "start": "13:00",
+        "end": "14:50"
+      },
+      {
+        "d": "수",
+        "start": "14:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 323",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  },
+  {
+    "id": "SP27-ded06b2a3028b56d",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "화 09:00–09:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          1
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "09:00",
+        "end": "09:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 1,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-171beb1724cb2c4d",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "화 12:00–12:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          4
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "12:00",
+        "end": "12:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 1,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-d459d7730308898b",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "CRITICAL REASONING",
+    "prof": "",
+    "time": "화 12:00–14:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "12:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-c870a70206441c35",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "FRESHMAN WRITING INTENSIVE SEMINAR",
+    "prof": "",
+    "time": "금 13:00–15:50",
+    "slots": [
+      {
+        "d": "금",
+        "p": [
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "금",
+        "start": "13:00",
+        "end": "15:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-a1e22647aca71f07",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "FRESHMAN WRITING INTENSIVE SEMINAR",
+    "prof": "",
+    "time": "목 16:00–18:50",
+    "slots": [
+      {
+        "d": "목",
+        "p": [
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "목",
+        "start": "16:00",
+        "end": "18:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-e300cdfc317bb200",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "FRESHMAN WRITING INTENSIVE SEMINAR",
+    "prof": "",
+    "time": "수 10:00–10:50",
+    "slots": [
+      {
+        "d": "수",
+        "p": [
+          2
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "수",
+        "start": "10:00",
+        "end": "10:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 1,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-1d1ef16e8a80e342",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "FRESHMAN WRITING INTENSIVE SEMINAR",
+    "prof": "",
+    "time": "수 12:00–12:50",
+    "slots": [
+      {
+        "d": "수",
+        "p": [
+          4
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "수",
+        "start": "12:00",
+        "end": "12:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 1,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-b89d9227a6b99c23",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "FRESHMAN WRITING INTENSIVE SEMINAR",
+    "prof": "",
+    "time": "수 14:00–14:50",
+    "slots": [
+      {
+        "d": "수",
+        "p": [
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "수",
+        "start": "14:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 1,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-44391d9cfb15a14a",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "FRESHMAN WRITING INTENSIVE SEMINAR",
+    "prof": "",
+    "time": "월 09:00–14:50",
+    "slots": [
+      {
+        "d": "월",
+        "p": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "월",
+        "start": "09:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 6,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-c94c47607f5c46ef",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "FRESHMAN WRITING INTENSIVE SEMINAR",
+    "prof": "",
+    "time": "화 16:00–18:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "16:00",
+        "end": "18:50"
+      }
+    ],
+    "room": "진리관B 316",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-3d60e2eecd2ec214",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "GENDER IN EURASIAN HISTORY",
+    "prof": "",
+    "time": "월 13:00–14:50 / 수 14:00–14:50",
+    "slots": [
+      {
+        "d": "월",
+        "p": [
+          5,
+          6
+        ]
+      },
+      {
+        "d": "수",
+        "p": [
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "월",
+        "start": "13:00",
+        "end": "14:50"
+      },
+      {
+        "d": "수",
+        "start": "14:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 317",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  },
+  {
+    "id": "SP27-d59f17d5b985e382",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "INTRODUCTION TO QUANTITATIVE RISK MANAGEMENT",
+    "prof": "",
+    "time": "금 15:00–17:50",
+    "slots": [
+      {
+        "d": "금",
+        "p": [
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "금",
+        "start": "15:00",
+        "end": "17:50"
+      }
+    ],
+    "room": "진리관B 318",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  },
+  {
+    "id": "SP27-11afd2985297902a",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "목 12:00–12:50",
+    "slots": [
+      {
+        "d": "목",
+        "p": [
+          4
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "목",
+        "start": "12:00",
+        "end": "12:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 1,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-ad22eb4217241631",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "목 12:00–14:50",
+    "slots": [
+      {
+        "d": "목",
+        "p": [
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "목",
+        "start": "12:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 317",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-72581d9a65a1ed45",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "목 13:00–14:50",
+    "slots": [
+      {
+        "d": "목",
+        "p": [
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "목",
+        "start": "13:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 323",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 2,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-9d6899447559b07d",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "수 12:00–12:50",
+    "slots": [
+      {
+        "d": "수",
+        "p": [
+          4
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "수",
+        "start": "12:00",
+        "end": "12:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 1,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-60c16cb70c1946b4",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "수 14:00–17:50",
+    "slots": [
+      {
+        "d": "수",
+        "p": [
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "수",
+        "start": "14:00",
+        "end": "17:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 4,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-8c245a493772191c",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "월 11:00–14:50",
+    "slots": [
+      {
+        "d": "월",
+        "p": [
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "월",
+        "start": "11:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 4,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-8a8a8873b03737dc",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "화 12:00–14:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "12:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 317",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-43fb0ef58e31e712",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "화 13:00–14:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          5,
+          6
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "13:00",
+        "end": "14:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 2,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-5103f9a295c5462e",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "RESEARCH DESIGN AND QUANTITATIVE METHODS",
+    "prof": "",
+    "time": "화 13:00–16:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "13:00",
+        "end": "16:50"
+      }
+    ],
+    "room": "진리관B 323",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 4,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-2112a54ea55138cd",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "SCIENCE IN SOCIETY",
+    "prof": "",
+    "time": "수 11:00–11:50 / 금 11:00–12:50",
+    "slots": [
+      {
+        "d": "수",
+        "p": [
+          3
+        ]
+      },
+      {
+        "d": "금",
+        "p": [
+          3,
+          4
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "수",
+        "start": "11:00",
+        "end": "11:50"
+      },
+      {
+        "d": "금",
+        "start": "11:00",
+        "end": "12:50"
+      }
+    ],
+    "room": "진리관B 324",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  },
+  {
+    "id": "SP27-e808cdf3f75fac12",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "SOCIOLOGY OF EDUCATION",
+    "prof": "",
+    "time": "화 15:00–15:50 / 목 16:00–17:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          7
+        ]
+      },
+      {
+        "d": "목",
+        "p": [
+          8,
+          9
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "15:00",
+        "end": "15:50"
+      },
+      {
+        "d": "목",
+        "start": "16:00",
+        "end": "17:50"
+      }
+    ],
+    "room": "진리관B 317",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  },
+  {
+    "id": "SP27-0455a03379b895a9",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "WORLD HISTORY: GROUP I",
+    "prof": "",
+    "time": "목 09:00–11:50",
+    "slots": [
+      {
+        "d": "목",
+        "p": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "목",
+        "start": "09:00",
+        "end": "11:50"
+      }
+    ],
+    "room": "진리관B 317",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-1ade8db17eaccbcc",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "WORLD HISTORY: GROUP I",
+    "prof": "",
+    "time": "화 09:00–11:50",
+    "slots": [
+      {
+        "d": "화",
+        "p": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "화",
+        "start": "09:00",
+        "end": "11:50"
+      }
+    ],
+    "room": "진리관B 317",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음). 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "분반 불명 · 개별 시간 블록 (다른 요일의 수업과 같은 분반일 수 있음)"
+  },
+  {
+    "id": "SP27-f314b63728608db9",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "WORLD HISTORY: GROUP II",
+    "prof": "",
+    "time": "월 11:00–12:50 / 수 12:00–12:50",
+    "slots": [
+      {
+        "d": "월",
+        "p": [
+          3,
+          4
+        ]
+      },
+      {
+        "d": "수",
+        "p": [
+          4
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "월",
+        "start": "11:00",
+        "end": "12:50"
+      },
+      {
+        "d": "수",
+        "start": "12:00",
+        "end": "12:50"
+      }
+    ],
+    "room": "진리관B 317",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  },
+  {
+    "id": "SP27-a0bcdea11c23a11a",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "WORLD PHILOSOPHY",
+    "prof": "",
+    "time": "월 11:00–12:50 / 수 12:00–12:50",
+    "slots": [
+      {
+        "d": "월",
+        "p": [
+          3,
+          4
+        ]
+      },
+      {
+        "d": "수",
+        "p": [
+          4
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "월",
+        "start": "11:00",
+        "end": "12:50"
+      },
+      {
+        "d": "수",
+        "start": "12:00",
+        "end": "12:50"
+      }
+    ],
+    "room": "진리관B 318",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  },
+  {
+    "id": "SP27-8cef85986b5dddc6",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "WORLD PHILOSOPHY",
+    "prof": "",
+    "time": "월 11:00–12:50 / 수 12:00–12:50",
+    "slots": [
+      {
+        "d": "월",
+        "p": [
+          3,
+          4
+        ]
+      },
+      {
+        "d": "수",
+        "p": [
+          4
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "월",
+        "start": "11:00",
+        "end": "12:50"
+      },
+      {
+        "d": "수",
+        "start": "12:00",
+        "end": "12:50"
+      }
+    ],
+    "room": "진리관B 323",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  },
+  {
+    "id": "SP27-430ba4ba64598d6b",
+    "y": "",
+    "code": "",
+    "cr": "",
+    "name": "천문우주학개론(1)",
+    "prof": "",
+    "time": "월 11:00–13:50",
+    "slots": [
+      {
+        "d": "월",
+        "p": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "d": "월",
+        "start": "11:00",
+        "end": "13:50"
+      }
+    ],
+    "room": "진리관B 320",
+    "campus": "송도",
+    "building": "진리관B",
+    "lang": "",
+    "notes": "공간대관현황 2027.03.08–14 · 과목명·강의실 기준 묶음. 정식 수강편람과 다를 수 있음.",
+    "group": "",
+    "tentative": true,
+    "source_rows": 3,
+    "grouping": "과목명·강의실 기준 묶음"
+  }
+]
