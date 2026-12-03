@@ -121,9 +121,15 @@ button{font-family:inherit;cursor:pointer}
 .chip{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);
   border-radius:999px;padding:.33rem .8rem;font-size:.78rem;font-weight:600}
 .chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-.chip.sem{margin-left:.35rem;position:relative}
-.chip.sem::before{content:"";position:absolute;left:-.35rem;top:15%;height:70%;width:1px;background:var(--border)}
-.chip.sem.on,.chip.tag.on{background:var(--b5);color:var(--b5t);border-color:transparent}
+.gsel{position:relative;margin-left:.55rem;display:inline-flex}
+.gsel::before{content:"";position:absolute;left:-.55rem;top:12%;height:76%;width:1px;background:var(--border)}
+.gsel::after{content:"▾";position:absolute;right:.6rem;top:50%;transform:translateY(-50%);pointer-events:none;
+  font-size:.65rem;color:var(--muted)}
+.gsel select{appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--surface-2);
+  color:var(--fg);border-radius:999px;padding:.34rem 1.65rem .34rem .8rem;font-size:.78rem;font-weight:600;
+  font-family:inherit;cursor:pointer;max-width:9.5rem}
+.gsel select.act{background:var(--b5);color:var(--b5t);border-color:transparent}
+.gsel:has(select.act)::after{color:var(--b5t)}
 .count{margin-left:auto;font-size:.74rem;color:var(--faint);font-weight:500}
 
 /* course list */
@@ -234,11 +240,16 @@ button{font-family:inherit;cursor:pointer}
       <button class="chip on" data-c="" type="button">전체</button>
       <button class="chip" data-c="신촌" type="button">신촌</button>
       <button class="chip" data-c="송도" type="button">송도</button>
-      <button class="chip sem" data-tag="ECON" type="button">ECON</button>
-      <button class="chip tag" data-tag="IID" type="button">IID</button>
-      <button class="chip tag" data-tag="CDM" type="button">CDM</button>
-      <button class="chip tag" data-tag="언홍영" type="button">언홍영</button>
-      <button class="chip tag" data-tag="seminar" type="button">UIC 세미나</button>
+      <span class="gsel">
+        <select id="groupSel" aria-label="전공·분류 필터">
+          <option value="">전공·분류 전체</option>
+          <option value="ECON">ECON</option>
+          <option value="IID">IID</option>
+          <option value="CDM">CDM</option>
+          <option value="언홍영">언홍영</option>
+          <option value="seminar">UIC 세미나</option>
+        </select>
+      </span>
       <span class="count" id="resCount"></span>
     </div>
   </div>
@@ -299,7 +310,7 @@ function seed(){
 }
 function clone(c){return JSON.parse(JSON.stringify(c));}
 
-var state={mine:load()||seed(), filterCampus:"", query:"", tags:{}};
+var state={mine:load()||seed(), filterCampus:"", query:"", group:""};
 if(!load()) save();
 
 /* ----- helpers ----- */
@@ -414,11 +425,10 @@ function renderCal(){
 function renderList(){
   var q=state.query.trim().toLowerCase(), fc=state.filterCampus;
   var mineIds={}; state.mine.forEach(function(c){mineIds[cid(c)]=1;});
-  var activeTags=Object.keys(state.tags).filter(function(k){return state.tags[k];});
   var res=COURSES.filter(function(c){
     if(fc && campusOf(c)!==fc) return false;
-    if(activeTags.length){
-      var hit=activeTags.some(function(t){return t==="seminar"?isSeminar(c):(c.group===t);});
+    if(state.group){
+      var hit=state.group==="seminar"?isSeminar(c):(c.group===state.group);
       if(!hit) return false;
     }
     if(q){
@@ -570,13 +580,12 @@ document.getElementById("scrim3").addEventListener("click",closeDetail);
 document.getElementById("q").addEventListener("input",function(e){state.query=e.target.value;renderList();});
 document.getElementById("campChips").addEventListener("click",function(e){
   var b=e.target.closest(".chip"); if(!b)return;
-  var tag=b.getAttribute("data-tag");
-  if(tag){
-    state.tags[tag]=!state.tags[tag]; b.classList.toggle("on",!!state.tags[tag]); renderList(); return;
-  }
   state.filterCampus=b.getAttribute("data-c");
   this.querySelectorAll(".chip[data-c]").forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
   renderList();
+});
+document.getElementById("groupSel").addEventListener("change",function(){
+  state.group=this.value; this.classList.toggle("act",!!this.value); renderList();
 });
 document.getElementById("list").addEventListener("click",function(e){
   var b=e.target.closest(".add-btn"); if(!b)return;
