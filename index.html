@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UIC 시간표</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: a full-bleed weekly grid under a sticky app bar; course list and manual-add
+   slide up as sheets. Accent = Yonsei coral, pastel course blocks, warm-grey neutrals. */
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --surface-2:#f7f8fa; --sheet:#ffffff;
+  --fg:#1b1e24; --muted:#6a7079; --faint:#9aa0a8;
+  --border:#e2e5ea; --line:#e8eaee; --hover:#f2f4f7;
+  --accent:#e24a35; --accent-weak:#fcebe8; --accent-fg:#ffffff;
+  --shadow:0 10px 40px rgba(20,24,33,.16);
+  --font:"Inter","Noto Sans KR",system-ui,sans-serif;
+  /* pastel course blocks: bg / text */
+  --b0:#fde7ec; --b0t:#8f3350; --b1:#e2edfb; --b1t:#2b4d72; --b2:#e6f5e9; --b2t:#2d5a37;
+  --b3:#fbf2d6; --b3t:#6f5c1c; --b4:#dcf1ec; --b4t:#1f5b51; --b5:#ece2f7; --b5t:#4c3573;
+  --b6:#fde9da; --b6t:#834422; --b7:#e9ebef; --b7t:#3a3f48;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1115; --surface:#191c22; --surface-2:#15171d; --sheet:#14161b;
+  --fg:#e8eaee; --muted:#9298a1; --faint:#6b7078;
+  --border:#282c34; --line:#23262d; --hover:#20242b;
+  --accent:#f0624d; --accent-weak:#3a221d; --accent-fg:#ffffff;
+  --shadow:0 12px 44px rgba(0,0,0,.55);
+  --b0:#3b2027; --b0t:#f6c0cd; --b1:#1e2d40; --b1t:#bcd4f2; --b2:#1d3324; --b2t:#b7e6c1;
+  --b3:#3a331a; --b3t:#efdba0; --b4:#163230; --b4t:#a9ebdf; --b5:#2a2140; --b5t:#cfbdf2;
+  --b6:#3a271a; --b6t:#f4c6a2; --b7:#262a32; --b7t:#c4c9d2; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --surface:#191c22; --surface-2:#15171d; --sheet:#14161b;
+  --fg:#e8eaee; --muted:#9298a1; --faint:#6b7078;
+  --border:#282c34; --line:#23262d; --hover:#20242b;
+  --accent:#f0624d; --accent-weak:#3a221d; --accent-fg:#ffffff;
+  --shadow:0 12px 44px rgba(0,0,0,.55);
+  --b0:#3b2027; --b0t:#f6c0cd; --b1:#1e2d40; --b1t:#bcd4f2; --b2:#1d3324; --b2t:#b7e6c1;
+  --b3:#3a331a; --b3t:#efdba0; --b4:#163230; --b4t:#a9ebdf; --b5:#2a2140; --b5t:#cfbdf2;
+  --b6:#3a271a; --b6t:#f4c6a2; --b7:#262a32; --b7t:#c4c9d2; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);margin:0;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--surface)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- app bar ---- */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding-block:.7rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;gap:.7rem}
+.brand{display:flex;flex-direction:column;line-height:1.1;margin-right:auto;min-width:0}
+.brand b{font-size:1.06rem;font-weight:700;letter-spacing:-.01em}
+.brand span{font-size:.72rem;color:var(--muted);font-weight:500}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  border-radius:10px;padding:.5rem .8rem;font-size:.84rem;font-weight:600;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:.4rem;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--hover)}
+.btn.plus{width:40px;height:40px;padding:0;justify-content:center;font-size:1.3rem;font-weight:400;
+  background:var(--accent);color:var(--accent-fg);border-color:var(--accent);line-height:1}
+.btn.plus:hover{filter:brightness(1.05)}
+
+/* ---- calendar ---- */
+.wrap{padding-block:.9rem 2rem;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.credits{display:flex;align-items:center;justify-content:space-between;margin:0 .2rem .7rem;gap:.6rem}
+.credits .t{font-size:.82rem;color:var(--muted);font-weight:500}
+.credits .t b{color:var(--fg);font-weight:700}
+.cal-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--border);background:var(--border)}
+.cal{display:grid;gap:1px;min-width:520px;background:var(--border)}
+.cal>div{background:var(--surface)}
+.chead{font-size:.82rem;font-weight:600;text-align:center;padding:.55rem 0;color:var(--fg);background:var(--surface-2)}
+.corner{background:var(--surface-2)}
+.tlabel{background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:.2rem;gap:1px;min-height:52px}
+.tlabel .p{font-size:.72rem;font-weight:600;color:var(--fg)}
+.tlabel .h{font-size:.62rem;color:var(--faint);font-weight:500}
+.tlabel.right .h{font-size:.68rem;color:var(--muted)}
+.slot{background:var(--surface)}
+.blk{border-radius:8px;margin:2px;padding:.3rem .4rem;overflow:hidden;cursor:pointer;color:#1b1e24;
+  display:flex;flex-direction:column;gap:1px;min-width:0;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);transition:transform .08s}
+.blk:hover{transform:scale(.98)}
+.blk .n{font-size:.72rem;font-weight:700;line-height:1.14;letter-spacing:-.01em;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word}
+.blk .m{font-size:.62rem;opacity:.82;line-height:1.1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.blk.b0{background:#fde3e9} .blk.b1{background:#dde9fb} .blk.b2{background:#e0f3e6}
+.blk.b3{background:#fbefcf} .blk.b4{background:#d4efe9} .blk.b5{background:#e9ddf6}
+.blk.b6{background:#fde3d2} .blk.b7{background:#e4e6eb}
+.blk.tent{outline:1.5px dashed rgba(70,75,85,.45);outline-offset:-3px}
+.blk .m{color:#3a3f48;opacity:1}
+.empty-hint{text-align:center;color:var(--muted);font-size:.85rem;padding:2.4rem 1rem;line-height:1.6}
+.empty-hint b{color:var(--fg)}
+
+/* ---- overlays ---- */
+.scrim{position:fixed;inset:0;background:rgba(10,12,16,.55);z-index:50;opacity:0;pointer-events:none;
+  transition:opacity .22s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--sheet);
+  border-radius:18px 18px 0 0;box-shadow:var(--shadow);
+  max-height:92vh;display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.on{transform:translateY(0)}
+.grab{width:38px;height:4px;border-radius:3px;background:var(--border);margin:.6rem auto .2rem}
+.sheet-h{display:flex;align-items:center;gap:.6rem;padding:.3rem 1rem .6rem}
+.sheet-h b{font-size:1.02rem;font-weight:700}
+.sheet-h .x{margin-left:auto;border:none;background:var(--hover);color:var(--fg);width:30px;height:30px;
+  border-radius:50%;font-size:1rem;display:grid;place-items:center}
+
+/* search + filters */
+.srch{padding:0 1rem .5rem;display:flex;flex-direction:column;gap:.55rem}
+.srch input[type=text]{width:100%;border:1px solid var(--border);background:var(--surface-2);color:var(--fg);
+  border-radius:11px;padding:.65rem .8rem;font-size:.9rem;font-family:inherit}
+.srch input::placeholder{color:var(--faint)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);
+  border-radius:999px;padding:.33rem .8rem;font-size:.78rem;font-weight:600}
+.chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.chip.sem{margin-left:.35rem;position:relative}
+.chip.sem::before{content:"";position:absolute;left:-.35rem;top:15%;height:70%;width:1px;background:var(--border)}
+.chip.sem.on,.chip.tag.on{background:var(--b5);color:var(--b5t);border-color:transparent}
+.count{margin-left:auto;font-size:.74rem;color:var(--faint);font-weight:500}
+
+/* course list */
+.list{overflow-y:auto;padding:.3rem .7rem 1rem;flex:1;min-height:120px}
+.card{border-bottom:1px solid var(--line);padding:.95rem .5rem}
+.card .top{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}
+.card .nm{font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.card .pf{font-size:.9rem;color:var(--muted);margin-top:.15rem;font-weight:500}
+.card .camp{font-size:.68rem;font-weight:700;padding:.2rem .5rem;border-radius:999px;white-space:nowrap;
+  border:1px solid var(--border)}
+.camp.songdo{background:var(--b1);color:var(--b1t);border-color:transparent}
+.camp.sinchon{background:var(--b6);color:var(--b6t);border-color:transparent}
+.camp.tent{background:var(--hover);color:var(--muted);border:1px dashed var(--faint)}
+.badges{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
+.card .rows{margin-top:.5rem;font-size:.82rem;color:var(--fg);line-height:1.5}
+.card .rows .r{color:var(--muted)}
+.card .meta{margin-top:.35rem;font-size:.78rem;color:var(--faint);display:flex;gap:.5rem;flex-wrap:wrap;
+  font-variant-numeric:tabular-nums}
+.card .meta span::after{content:"·";margin-left:.5rem;color:var(--border)}
+.card .meta span:last-child::after{content:""}
+.card .notice{margin-top:.5rem;font-size:.78rem;color:var(--accent);line-height:1.45}
+.card .act{margin-top:.7rem;display:flex;gap:.5rem}
+.add-btn{border:none;background:var(--accent);color:var(--accent-fg);border-radius:999px;
+  padding:.5rem 1.2rem;font-size:.86rem;font-weight:700}
+.add-btn.in{background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.no-res{text-align:center;color:var(--muted);padding:2.5rem 1rem;font-size:.9rem}
+
+/* manual add form */
+.form{overflow-y:auto;padding:.4rem 1.1rem 1.2rem;flex:1}
+.field{margin-bottom:1rem}
+.field>label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.35rem}
+.field>label .req{color:var(--accent)}
+.field input.ti{width:100%;border:1px solid var(--border);background:var(--surface-2);color:var(--fg);
+  border-radius:10px;padding:.6rem .75rem;font-size:.9rem;font-family:inherit}
+.field input.ti::placeholder{color:var(--faint)}
+.slotbox{border:1px solid var(--border);border-radius:12px;padding:.7rem;background:var(--surface-2);
+  display:flex;flex-direction:column;gap:.6rem;margin-bottom:.6rem;position:relative}
+.days{display:flex;gap:.3rem;flex-wrap:wrap}
+.day{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);
+  color:var(--muted);font-size:.82rem;font-weight:700;display:grid;place-items:center}
+.day.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.timerow{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.timerow select{border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  border-radius:9px;padding:.45rem .4rem;font-size:.82rem;font-family:inherit}
+.timerow .til{color:var(--muted);font-weight:700;padding:0 .1rem}
+.timerow input.room{flex:1;min-width:90px;border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  border-radius:9px;padding:.45rem .55rem;font-size:.82rem;font-family:inherit}
+.slot-del{position:absolute;top:.5rem;right:.5rem;border:none;background:transparent;color:var(--faint);
+  font-size:1.05rem;line-height:1;width:22px;height:22px;border-radius:50%}
+.slot-del:hover{color:var(--accent)}
+.more{border:none;background:transparent;color:var(--accent);font-weight:700;font-size:.85rem;
+  display:inline-flex;align-items:center;gap:.35rem;padding:.3rem 0}
+.form-foot{display:flex;justify-content:flex-end;margin-top:.4rem}
+.save{border:none;background:var(--accent);color:var(--accent-fg);border-radius:10px;
+  padding:.6rem 1.6rem;font-size:.92rem;font-weight:700}
+.save:disabled{opacity:.45}
+
+/* detail popup */
+.detail{position:fixed;z-index:65;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);
+  width:min(420px,calc(100vw - 32px));background:var(--surface);border-radius:16px;box-shadow:var(--shadow);
+  border:1px solid var(--border);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  overflow:hidden}
+.detail.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.detail .dh{padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
+.detail .dh .nm{font-size:1.1rem;font-weight:700;letter-spacing:-.01em;line-height:1.22}
+.dtag{display:inline-block;vertical-align:middle;font-size:.68rem;font-weight:700;padding:.1rem .45rem;
+  border-radius:999px;background:var(--hover);color:var(--muted);border:1px dashed var(--faint);letter-spacing:0}
+.detail .dh .pf{font-size:.86rem;color:var(--muted);margin-top:.2rem}
+.detail .db{padding:.5rem 1.1rem 1rem}
+.drow{display:flex;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.drow:last-child{border-bottom:none}
+.drow .k{color:var(--faint);font-weight:600;width:74px;flex-shrink:0}
+.drow .v{color:var(--fg);line-height:1.5;min-width:0;word-break:break-word}
+.drow .v.code{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.drow .v.note{color:var(--fg)}
+.detail .df{display:flex;gap:.6rem;padding:.2rem 1.1rem 1.1rem}
+.del{border:1px solid var(--accent-weak);background:var(--accent-weak);color:var(--accent);
+  border-radius:10px;padding:.55rem 1rem;font-size:.86rem;font-weight:700;flex:1}
+.close2{border:1px solid var(--border);background:var(--surface);color:var(--muted);
+  border-radius:10px;padding:.55rem 1rem;font-size:.86rem;font-weight:600;flex:1}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  background:var(--fg);color:var(--bg);padding:.55rem 1rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  z-index:80;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand"><b>UIC 시간표</b><span>2026-1 · 언더우드국제대학</span></div>
+  <button class="btn" id="manualBtn" type="button">✎ 직접 추가</button>
+  <button class="btn plus" id="plusBtn" type="button" aria-label="강의 목록에서 추가">+</button>
+</div>
+
+<div class="wrap">
+  <div class="cal-scroll"><div class="cal" id="cal"></div></div>
+  <div class="empty-hint" id="emptyHint" hidden></div>
+</div>
+
+<!-- course list sheet -->
+<div class="scrim" id="scrim1"></div>
+<div class="sheet" id="sheet1" role="dialog" aria-label="강의 목록">
+  <div class="grab"></div>
+  <div class="sheet-h"><b>강의 목록</b><button class="x" id="close1" type="button" aria-label="닫기">✕</button></div>
+  <div class="srch">
+    <input type="text" id="q" placeholder="강의명 또는 교수명 검색" autocomplete="off">
+    <div class="chips" id="campChips">
+      <button class="chip on" data-c="" type="button">전체</button>
+      <button class="chip" data-c="신촌" type="button">신촌</button>
+      <button class="chip" data-c="송도" type="button">송도</button>
+      <button class="chip sem" data-tag="seminar" type="button">UIC 세미나</button>
+      <button class="chip tag" data-tag="언홍영" type="button">언홍영</button>
+      <button class="chip tag" data-tag="ECON" type="button">ECON</button>
+      <span class="count" id="resCount"></span>
+    </div>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+
+<!-- manual add sheet -->
+<div class="scrim" id="scrim2"></div>
+<div class="sheet" id="sheet2" role="dialog" aria-label="새 수업 추가">
+  <div class="grab"></div>
+  <div class="sheet-h"><b>새 수업 추가</b><button class="x" id="close2" type="button" aria-label="닫기">✕</button></div>
+  <div class="form">
+    <div class="field">
+      <label>과목명 <span class="req">(필수)</span></label>
+      <input class="ti" id="mName" type="text" placeholder="예) 경제학입문">
+    </div>
+    <div class="field">
+      <label>교수명</label>
+      <input class="ti" id="mProf" type="text" placeholder="예) 홍길동">
+    </div>
+    <div class="field">
+      <label>시간 / 장소</label>
+      <div id="slotWrap"></div>
+      <button class="more" id="moreBtn" type="button">✛ 더 입력</button>
+    </div>
+    <div class="form-foot"><button class="save" id="saveBtn" type="button">저장</button></div>
+  </div>
+</div>
+
+<!-- detail popup -->
+<div class="scrim" id="scrim3"></div>
+<div class="detail" id="detail" role="dialog" aria-label="수업 정보"></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var DAYS=["월","화","수","목","금","토","일"];
+var PAL=7;
+var LS="uic_tt_v1";
+
+/* ----- persistence ----- */
+function load(){try{var r=localStorage.getItem(LS);if(r)return JSON.parse(r);}catch(e){}return null;}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state.mine));}catch(e){}}
+
+/* seed a realistic starting schedule the first time (real courses, no clashes) */
+function seed(){
+  var want=["UIC1101-06-00","UIC1251-02-00","UIC1501-01-00","UIC3556-01-00","UIC3514-01-00","QRM3003-01-00"];
+  var out=[];
+  want.forEach(function(code){
+    var c=COURSES.find(function(x){return x.code===code;});
+    if(c) out.push(c);
+  });
+  if(out.length<3) out=COURSES.slice(0,4);
+  return out.map(clone);
+}
+function clone(c){return JSON.parse(JSON.stringify(c));}
+
+var state={mine:load()||seed(), filterCampus:"", query:"", tags:{}};
+if(!load()) save();
+
+/* ----- helpers ----- */
+function hourLabel(h){
+  if(h<12) return "오전 "+h+"시";
+  if(h===12) return "오후 12시";
+  return "오후 "+(h-12)+"시";
+}
+function colorIdx(c){
+  var key=(c.code||"")+(c.name||"");var s=0;
+  for(var i=0;i<key.length;i++) s=(s*31+key.charCodeAt(i))%9973;
+  return s%PAL;
+}
+function isSeminar(c){
+  var n=(c.notes||"").toLowerCase();
+  if(n.indexOf("uic seminar")>=0) return true;
+  return /^UIC3[56]\d\d/.test(c.code||"");
+}
+function campusOf(c){
+  if(c.campus) return c.campus;
+  if((c.room||"").indexOf("진리관")>=0) return "송도";
+  if((c.room||"").indexOf("대우관")>=0) return "신촌";
+  return "";
+}
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];});}
+
+/* unique id for a mine-course so blocks can map back */
+function cid(c){return c.code? c.code : ("M:"+c.name+"|"+(c.time||"")+"|"+(c.room||""));}
+
+/* ----- calendar render ----- */
+function periodRange(){
+  var mn=1,mx=10;
+  state.mine.forEach(function(c){(c.slots||[]).forEach(function(s){
+    s.p.forEach(function(p){if(p<mn)mn=p;if(p>mx)mx=p;});
+  });});
+  return {mn:mn,mx:mx};
+}
+function daysShown(){
+  var used={};
+  state.mine.forEach(function(c){(c.slots||[]).forEach(function(s){used[s.d]=1;});});
+  // always 월-금, add 토/일 only if used
+  var out=["월","화","수","목","금"];
+  if(used["토"]) out.push("토");
+  if(used["일"]) out.push("일");
+  return out;
+}
+function renderCal(){
+  var cal=document.getElementById("cal");
+  var hint=document.getElementById("emptyHint");
+  var pr=periodRange(), days=daysShown();
+  var nDays=days.length, nP=pr.mx-pr.mn+1;
+  cal.style.gridTemplateColumns="3rem repeat("+nDays+",minmax(72px,1fr)) 3.3rem";
+  cal.style.gridTemplateRows="auto repeat("+nP+",minmax(52px,auto))";
+  var html="";
+  // header row
+  html+='<div class="corner"></div>';
+  days.forEach(function(d){html+='<div class="chead">'+d+'</div>';});
+  html+='<div class="corner"></div>';
+  // period rows: left label + bg slots + right time label
+  for(var pi=0;pi<nP;pi++){
+    var pv=pr.mn+pi, row=pi+2, hr=8+pv;
+    html+='<div class="tlabel" style="grid-column:1;grid-row:'+row+'"><span class="p">'+pv+'교시</span></div>';
+    for(var di=0;di<nDays;di++){
+      html+='<div class="slot" style="grid-column:'+(di+2)+';grid-row:'+row+'"></div>';
+    }
+    html+='<div class="tlabel right" style="grid-column:'+(nDays+2)+';grid-row:'+row+'"><span class="h">'+hourLabel(hr)+'</span></div>';
+  }
+  // blocks
+  var dayIdx={}; days.forEach(function(d,i){dayIdx[d]=i;});
+  // build block list with lane computation per day
+  var perDay={}; days.forEach(function(d){perDay[d]=[];});
+  state.mine.forEach(function(c,ci){
+    (c.slots||[]).forEach(function(s){
+      if(dayIdx[s.d]===undefined || !s.p.length) return;
+      var ps=Math.min.apply(null,s.p), pe=Math.max.apply(null,s.p);
+      perDay[s.d].push({ci:ci,c:c,ps:ps,pe:pe});
+    });
+  });
+  days.forEach(function(d){
+    var arr=perDay[d]; arr.sort(function(a,b){return a.ps-b.ps;});
+    // greedy lane assignment
+    var lanes=[];
+    arr.forEach(function(b){
+      var placed=false;
+      for(var L=0;L<lanes.length;L++){ if(lanes[L]<=b.ps){ b.lane=L; lanes[L]=b.pe+1; placed=true; break; } }
+      if(!placed){ b.lane=lanes.length; lanes.push(b.pe+1); }
+    });
+    var nLanes=Math.max(1,lanes.length);
+    arr.forEach(function(b){ b.nLanes=nLanes; });
+  });
+  days.forEach(function(d){
+    var di=dayIdx[d];
+    perDay[d].forEach(function(b){
+      var c=b.c, ck=c.tentative?7:colorIdx(c);
+      var r1=(b.ps-pr.mn)+2, r2=(b.pe-pr.mn)+3;
+      var w=100/b.nLanes, ml=w*b.lane;
+      var style="grid-column:"+(di+2)+";grid-row:"+r1+"/"+r2+";"
+        +"width:calc("+w+"% - 2px);margin-left:"+ml+"%;z-index:5;";
+      var room=(c.room||"").replace("진리관 B ","진B").replace("대우관 별관 ","대별");
+      html+='<div class="blk b'+ck+(c.tentative?' tent':'')+'" style="'+style+'" data-id="'+esc(cid(c))+'" role="button" tabindex="0">'
+        +'<span class="n">'+esc(c.name)+'</span>'
+        +(room?'<span class="m">'+esc(room)+'</span>':'')
+        +'</div>';
+    });
+  });
+  cal.innerHTML=html;
+  hint.hidden = state.mine.length>0;
+  if(!state.mine.length) hint.innerHTML='아직 담은 수업이 없어요.<br>오른쪽 위 <b>+</b> 로 강의 목록을 열거나 <b>직접 추가</b> 하세요.';
+}
+
+/* ----- course list ----- */
+function renderList(){
+  var q=state.query.trim().toLowerCase(), fc=state.filterCampus;
+  var mineIds={}; state.mine.forEach(function(c){mineIds[cid(c)]=1;});
+  var activeTags=Object.keys(state.tags).filter(function(k){return state.tags[k];});
+  var res=COURSES.filter(function(c){
+    if(fc && campusOf(c)!==fc) return false;
+    if(activeTags.length){
+      var hit=activeTags.some(function(t){return t==="seminar"?isSeminar(c):(c.group===t);});
+      if(!hit) return false;
+    }
+    if(q){
+      var hay=(c.name+" "+(c.prof||"")).toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+  document.getElementById("resCount").textContent=res.length+"개";
+  var el=document.getElementById("list");
+  if(!res.length){ el.innerHTML='<div class="no-res">검색 결과가 없어요.</div>'; return; }
+  var html="";
+  res.forEach(function(c){
+    var cp=campusOf(c), id=cid(c), added=mineIds[id];
+    var meta=[];
+    if(c.y) meta.push(esc(c.y)+"학년");
+    if(c.cr!=="") meta.push(esc(c.cr)+"학점");
+    if(c.code) meta.push(esc(c.code));
+    var badges=(c.tentative?'<span class="camp tent">예상</span>':'')
+      +(cp?'<span class="camp '+(cp==="송도"?"songdo":"sinchon")+'">'+cp+'</span>':'');
+    html+='<div class="card">'
+      +'<div class="top"><div><div class="nm">'+esc(c.name)+'</div>'
+        +(c.prof?'<div class="pf">'+esc(c.prof)+'</div>':'')
+        +'</div><div class="badges">'+badges+'</div></div>'
+      +'<div class="rows">'+esc(c.time||"")+(c.room?'<br><span class="r">'+esc(c.room)+'</span>':'')+'</div>'
+      +(meta.length?'<div class="meta">'+meta.map(function(m){return '<span>'+m+'</span>';}).join("")+'</div>':'')
+      +(c.notes?'<div class="notice">Notice: '+esc(c.notes)+'</div>':'')
+      +'<div class="act"><button class="add-btn'+(added?' in':'')+'" data-id="'+esc(id)+'" type="button">'
+        +(added?'담긴 수업 ✓':'시간표에 담기')+'</button></div>'
+      +'</div>';
+  });
+  el.innerHTML=html;
+}
+
+/* ----- manual add ----- */
+var HOURS=[];for(var h=8;h<=22;h++)HOURS.push(h);
+function hourOpt(sel){return HOURS.map(function(h){return '<option value="'+h+'"'+(h===sel?' selected':'')+'>'+hourLabel(h)+'</option>';}).join("");}
+function minOpt(sel){return [0,30].map(function(m){return '<option value="'+m+'"'+(m===sel?' selected':'')+'>'+m+'분</option>';}).join("");}
+function slotTpl(first){
+  return '<div class="slotbox">'
+    +(first?'':'<button class="slot-del" type="button" aria-label="삭제">✕</button>')
+    +'<div class="days">'+DAYS.map(function(d,i){return '<button class="day'+(first&&i===0?' on':'')+'" data-d="'+d+'" type="button">'+d+'</button>';}).join("")+'</div>'
+    +'<div class="timerow">'
+      +'<select class="sh">'+hourOpt(9)+'</select><select class="sm">'+minOpt(0)+'</select>'
+      +'<span class="til">~</span>'
+      +'<select class="eh">'+hourOpt(10)+'</select><select class="em">'+minOpt(0)+'</select>'
+    +'</div>'
+    +'<div class="timerow"><input class="room" type="text" placeholder="강의실 예) 진리관 B 304"></div>'
+    +'</div>';
+}
+function addSlot(first){
+  var wrap=document.getElementById("slotWrap");
+  var div=document.createElement("div"); div.innerHTML=slotTpl(first);
+  var box=div.firstChild; wrap.appendChild(box);
+  box.querySelectorAll(".day").forEach(function(b){b.addEventListener("click",function(){b.classList.toggle("on");validate();});});
+  var del=box.querySelector(".slot-del"); if(del) del.addEventListener("click",function(){box.remove();validate();});
+}
+function resetForm(){
+  document.getElementById("mName").value="";
+  document.getElementById("mProf").value="";
+  document.getElementById("slotWrap").innerHTML="";
+  addSlot(true); validate();
+}
+function validate(){
+  var ok=document.getElementById("mName").value.trim().length>0;
+  document.getElementById("saveBtn").disabled=!ok;
+}
+function collectManual(){
+  var name=document.getElementById("mName").value.trim();
+  var prof=document.getElementById("mProf").value.trim();
+  var slots=[], parts=[], rooms=[];
+  document.querySelectorAll("#slotWrap .slotbox").forEach(function(box){
+    var ds=[]; box.querySelectorAll(".day.on").forEach(function(b){ds.push(b.getAttribute("data-d"));});
+    if(!ds.length) return;
+    var sh=+box.querySelector(".sh").value, sm=+box.querySelector(".sm").value;
+    var eh=+box.querySelector(".eh").value, em=+box.querySelector(".em").value;
+    var room=box.querySelector(".room").value.trim();
+    if(room) rooms.push(room);
+    // periods: hour h -> period h-8 ; occupy ceil of range
+    var endH=eh+(em>0?1:0);
+    if(endH<=sh) endH=sh+1;
+    var ps=[]; for(var p=sh-8;p<endH-8;p++){if(p>=0)ps.push(p);}
+    if(!ps.length) return;
+    ds.forEach(function(d){
+      slots.push({d:d,p:ps.slice()});
+      parts.push(d+ps.join(","));
+    });
+  });
+  var room=rooms[0]||"";
+  var campus=(room.indexOf("진리관")>=0)?"송도":(room.indexOf("대우관")>=0?"신촌":"");
+  return {y:"",code:"",cr:"",name:name,prof:prof,time:parts.join(" "),slots:slots,room:room,campus:campus,lang:"",notes:"",manual:true};
+}
+
+/* ----- detail ----- */
+function openDetail(id){
+  var c=state.mine.find(function(x){return cid(x)===id;});
+  if(!c) return;
+  var cp=campusOf(c);
+  var rows="";
+  rows+='<div class="drow"><div class="k">학정번호</div><div class="v code">'+(c.code?esc(c.code):'—<span style="color:var(--faint)"> (직접 추가)</span>')+'</div></div>';
+  rows+='<div class="drow"><div class="k">강의시간</div><div class="v">'+esc(c.time||"—")+'</div></div>';
+  rows+='<div class="drow"><div class="k">강의실</div><div class="v">'+esc(c.room||"—")+(cp?' · '+cp:'')+'</div></div>';
+  rows+='<div class="drow"><div class="k">언어</div><div class="v">'+esc(c.lang||"—")+'</div></div>';
+  rows+='<div class="drow"><div class="k">유의사항</div><div class="v note">'+(c.notes?esc(c.notes):'—')+'</div></div>';
+  var d=document.getElementById("detail");
+  d.innerHTML='<div class="dh"><div class="nm">'+esc(c.name)+(c.tentative?' <span class="dtag">예상</span>':'')+'</div>'
+    +(c.prof?'<div class="pf">'+esc(c.prof)+(c.cr!==""?' · '+esc(c.cr)+'학점':'')+(c.tentative?' · 미확정(임시) 과목':'')+'</div>':'')+'</div>'
+    +'<div class="db">'+rows+'</div>'
+    +'<div class="df"><button class="del" data-id="'+esc(id)+'" type="button">시간표에서 삭제</button>'
+    +'<button class="close2" type="button">닫기</button></div>';
+  d.querySelector(".del").addEventListener("click",function(){
+    state.mine=state.mine.filter(function(x){return cid(x)!==id;}); save(); renderCal(); closeDetail(); toast("삭제했어요");
+  });
+  d.querySelector(".close2").addEventListener("click",closeDetail);
+  document.getElementById("scrim3").classList.add("on");
+  d.classList.add("on");
+}
+function closeDetail(){document.getElementById("detail").classList.remove("on");document.getElementById("scrim3").classList.remove("on");}
+
+/* ----- sheets ----- */
+function openSheet(n){
+  document.getElementById("scrim"+n).classList.add("on");
+  document.getElementById("sheet"+n).classList.add("on");
+}
+function closeSheet(n){
+  document.getElementById("scrim"+n).classList.remove("on");
+  document.getElementById("sheet"+n).classList.remove("on");
+}
+var toastT;
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on");},1600);}
+
+/* add / remove from list */
+function toggleMine(id){
+  var has=state.mine.some(function(x){return cid(x)===id;});
+  if(has){ state.mine=state.mine.filter(function(x){return cid(x)!==id;}); toast("뺐어요"); }
+  else{ var c=COURSES.find(function(x){return cid(x)===id;}); if(c){state.mine.push(clone(c)); toast("담았어요");} }
+  save(); renderCal(); renderList();
+}
+
+/* ----- wire up ----- */
+document.getElementById("plusBtn").addEventListener("click",function(){renderList();openSheet(1);document.getElementById("q").focus();});
+document.getElementById("manualBtn").addEventListener("click",function(){resetForm();openSheet(2);});
+document.getElementById("close1").addEventListener("click",function(){closeSheet(1);});
+document.getElementById("close2").addEventListener("click",function(){closeSheet(2);});
+document.getElementById("scrim1").addEventListener("click",function(){closeSheet(1);});
+document.getElementById("scrim2").addEventListener("click",function(){closeSheet(2);});
+document.getElementById("scrim3").addEventListener("click",closeDetail);
+
+document.getElementById("q").addEventListener("input",function(e){state.query=e.target.value;renderList();});
+document.getElementById("campChips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b)return;
+  var tag=b.getAttribute("data-tag");
+  if(tag){
+    state.tags[tag]=!state.tags[tag]; b.classList.toggle("on",!!state.tags[tag]); renderList(); return;
+  }
+  state.filterCampus=b.getAttribute("data-c");
+  this.querySelectorAll(".chip[data-c]").forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
+  renderList();
+});
+document.getElementById("list").addEventListener("click",function(e){
+  var b=e.target.closest(".add-btn"); if(!b)return;
+  toggleMine(b.getAttribute("data-id"));
+});
+document.getElementById("moreBtn").addEventListener("click",function(){addSlot(false);});
+document.getElementById("mName").addEventListener("input",validate);
+document.getElementById("saveBtn").addEventListener("click",function(){
+  var c=collectManual();
+  if(!c.name){toast("과목명을 입력하세요");return;}
+  if(!c.slots.length){toast("요일과 시간을 선택하세요");return;}
+  state.mine.push(c); save(); renderCal(); closeSheet(2); toast("추가했어요");
+});
+document.getElementById("cal").addEventListener("click",function(e){
+  var b=e.target.closest(".blk"); if(!b)return; openDetail(b.getAttribute("data-id"));
+});
+document.getElementById("cal").addEventListener("keydown",function(e){
+  var b=e.target.closest(".blk"); if(!b)return;
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(b.getAttribute("data-id"));}
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){closeDetail();closeSheet(1);closeSheet(2);}
+});
+
+renderCal();
+})();
+</script>
+</body>
+</html>
