@@ -259,7 +259,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="tabsbar" id="tabsbar" role="tablist" aria-label="시간표 목록"></div>
 
 <div class="wrap">
-  <div class="data-note" role="status"><strong>대관현황 사전 자료</strong> · 2027년 3월 8~14일 · 87개 공간 조회 · 354개 선택 항목<br><span>신촌 5개 건물 및 진리관 B 전체(수업 공간). 진리관 A·자유관 A·종합관 미조회. 정식 수강편람·분반 확인 전이며 변경될 수 있습니다.</span></div>
+  <div class="data-note" role="status"><strong>대관현황 사전 자료</strong> · 2027년 3월 8~14일 · 87개 공간 조회 · 354개 선택 항목<br><span>신촌 5개 건물·진리관 B 대관 자료에 2027-1 UIC 공통·기초 교양 편람(자유관 A·진리관 A, 455개)과 경영관 참고 과목(23개)을 더했습니다. 편람·경영 과목은 코드 기준 분류이며 예상 표시, 정식 수강편람·분반 확인 전이라 변경될 수 있습니다.</span></div>
   <div class="cal-scroll"><div class="cal" id="cal"></div></div>
   <div class="empty-hint" id="emptyHint" hidden></div>
 </div>
@@ -276,14 +276,8 @@ button{font-family:inherit;cursor:pointer}
       <button class="chip" data-c="신촌" type="button">신촌</button>
       <button class="chip" data-c="송도" type="button">송도</button>
       <span class="gsel">
-        <select id="groupSel" aria-label="건물 필터">
-          <option value="">건물 전체</option>
-          <option value="연희관">연희관</option>
-          <option value="빌링슬리관">빌링슬리관</option>
-          <option value="백양관">백양관</option>
-          <option value="대우관 본관">대우관 본관</option>
-          <option value="대우관 별관">대우관 별관</option>
-          <option value="진리관B">진리관 B</option>
+        <select id="groupSel" aria-label="분류·건물 필터">
+          <option value="">분류·건물 전체</option>
         </select>
       </span>
       <span class="count" id="resCount"></span>
@@ -323,6 +317,7 @@ button{font-family:inherit;cursor:pointer}
 
 <script src="data.js"></script>
 <script src="data-biz.js"></script>
+<script src="data-uic.js"></script>
 <script>
 (function(){
 "use strict";
@@ -414,8 +409,9 @@ function renderList(){
   var res=COURSES.filter(function(c){
     if(fc && campusOf(c)!==fc) return false;
     if(state.group){
-      var hit=(c.building||"")===state.group;
-      if(!hit) return false;
+      var kind=state.group.slice(0,2), val=state.group.slice(2);
+      if(kind==="g:"){ if((c.group||"")!==val) return false; }
+      else if(kind==="b:"){ if((c.building||"")!==val) return false; }
     }
     if(q){
       var hay=(c.name+" "+(c.prof||"")+" "+(c.room||"")+" "+(c.code||"")).toLowerCase();
@@ -623,10 +619,24 @@ function normalizeImport(c){
   if(!courseIntervals(z).length)throw Error("유효한 강의시간 필요");if(!z.time)z.time=courseIntervals(z).map(function(m){return m.d+" "+fmtMinute(m.a)+"–"+fmtMinute(m.b)}).join(" / ");
   if(!z.id)z.id="IMPORT:"+z.name+"|"+z.room+"|"+z.time;if(!z.building)z.building=z.room.replace(/\s+[^\s]+$/,"");return z;
 }
-function addBuildingOptions(){var sel=document.getElementById("groupSel");var opts=Array.from(sel.options).map(function(o){return o.value});[...new Set(COURSES.map(function(c){return c.building}).filter(Boolean))].sort().forEach(function(b){if(opts.indexOf(b)<0){var o=document.createElement("option");o.value=b;o.textContent=b;sel.appendChild(o)}});}
+function populateFilter(){
+  var sel=document.getElementById("groupSel");
+  sel.length=1; /* keep only the "전체" option */
+  var GORD=["ECON","경영","글쓰기","외국어","기독교","SW·AI","기초과학·수학","RC·사회참여","교양"];
+  var BORD=["연희관","빌링슬리관","백양관","대우관 본관","대우관 별관","진리관A","진리관B","자유관A","경영관"];
+  var groups={},builds={};
+  COURSES.forEach(function(c){if(c.group)groups[c.group]=1;if(c.building)builds[c.building]=1;});
+  function ordered(map,ord){var out=[];ord.forEach(function(k){if(map[k]){out.push(k);delete map[k];}});Object.keys(map).sort().forEach(function(k){out.push(k);});return out;}
+  function optgroup(label,prefix,items){if(!items.length)return;var og=document.createElement("optgroup");og.label=label;items.forEach(function(v){var o=document.createElement("option");o.value=prefix+v;o.textContent=v;og.appendChild(o);});sel.appendChild(og);}
+  optgroup("분류","g:",ordered(groups,GORD));
+  optgroup("건물","b:",ordered(builds,BORD));
+  sel.value=state.group||"";
+  if(sel.value!==(state.group||"")){sel.value="";state.group="";}
+  sel.classList.toggle("act",!!state.group);
+}
 document.getElementById("importBtn").addEventListener("click",function(){document.getElementById("importInput").click()});
-document.getElementById("importInput").addEventListener("change",async function(){var f=this.files[0];if(!f)return;try{if(f.size>10000000)throw Error("파일이 너무 큽니다");var parsed=JSON.parse(await f.text()),items=Array.isArray(parsed)?parsed:parsed.courses;if(!Array.isArray(items))throw Error("강의 배열 필요");var normalized=items.map(normalizeImport),existing=new Set(COURSES.map(cid)),added=[];normalized.forEach(function(c){var id=cid(c);if(!existing.has(id)){existing.add(id);COURSES.push(c);added.push(c);}});try{var extra=JSON.parse(localStorage.getItem(EXTRA)||"[]");if(!Array.isArray(extra))extra=[];localStorage.setItem(EXTRA,JSON.stringify(extra.concat(added)));}catch(e){}addBuildingOptions();renderList();toast(added.length+"개 자료 추가 완료");}catch(e){toast("자료 오류: "+e.message)}finally{this.value=""}});
-addBuildingOptions();
+document.getElementById("importInput").addEventListener("change",async function(){var f=this.files[0];if(!f)return;try{if(f.size>10000000)throw Error("파일이 너무 큽니다");var parsed=JSON.parse(await f.text()),items=Array.isArray(parsed)?parsed:parsed.courses;if(!Array.isArray(items))throw Error("강의 배열 필요");var normalized=items.map(normalizeImport),existing=new Set(COURSES.map(cid)),added=[];normalized.forEach(function(c){var id=cid(c);if(!existing.has(id)){existing.add(id);COURSES.push(c);added.push(c);}});try{var extra=JSON.parse(localStorage.getItem(EXTRA)||"[]");if(!Array.isArray(extra))extra=[];localStorage.setItem(EXTRA,JSON.stringify(extra.concat(added)));}catch(e){}populateFilter();renderList();toast(added.length+"개 자료 추가 완료");}catch(e){toast("자료 오류: "+e.message)}finally{this.value=""}});
+populateFilter();
 
 /* ----- wire up ----- */
 document.getElementById("plusBtn").addEventListener("click",function(){renderList();openSheet(1);document.getElementById("q").focus();});
