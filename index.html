@@ -142,6 +142,7 @@ button{font-family:inherit;cursor:pointer}
 .camp.songdo{background:var(--b1);color:var(--b1t);border-color:transparent}
 .camp.sinchon{background:var(--b6);color:var(--b6t);border-color:transparent}
 .camp.tent{background:var(--hover);color:var(--muted);border:1px dashed var(--faint)}
+.camp.cog{background:var(--b5);color:var(--b5t);border-color:transparent}
 .badges{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
 .card .rows{margin-top:.5rem;font-size:.82rem;color:var(--fg);line-height:1.5}
 .card .rows .r{color:var(--muted)}
@@ -318,6 +319,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="data.js"></script>
 <script src="data-biz.js"></script>
 <script src="data-uic.js"></script>
+<script src="data-cog.js"></script>
 <script>
 (function(){
 "use strict";
@@ -409,9 +411,12 @@ function renderList(){
   var res=COURSES.filter(function(c){
     if(fc && campusOf(c)!==fc) return false;
     if(state.group){
-      var kind=state.group.slice(0,2), val=state.group.slice(2);
-      if(kind==="g:"){ if((c.group||"")!==val) return false; }
-      else if(kind==="b:"){ if((c.building||"")!==val) return false; }
+      if(state.group==="cog:1"){ if(!c.cog) return false; }
+      else{
+        var kind=state.group.slice(0,2), val=state.group.slice(2);
+        if(kind==="g:"){ if((c.group||"")!==val) return false; }
+        else if(kind==="b:"){ if((c.building||"")!==val) return false; }
+      }
     }
     if(q){
       var hay=(c.name+" "+(c.prof||"")+" "+(c.room||"")+" "+(c.code||"")).toLowerCase();
@@ -429,7 +434,8 @@ function renderList(){
     if(c.y) meta.push(esc(c.y)+"학년");
     if(c.cr!=="") meta.push(esc(c.cr)+"학점");
     if(c.code) meta.push(esc(c.code));
-    var badges=(c.tentative?'<span class="camp tent">예상</span>':'')
+    var badges=(c.cog?'<span class="camp cog">인지</span>':'')
+      +(c.tentative?'<span class="camp tent">예상</span>':'')
       +(cp?'<span class="camp '+(cp==="송도"?"songdo":"sinchon")+'">'+cp+'</span>':'');
     html+='<div class="card">'
       +'<div class="top"><div><div class="nm">'+esc(c.name)+'</div>'
@@ -516,6 +522,7 @@ function openDetail(id){
   rows+='<div class="drow"><div class="k">강의실</div><div class="v">'+esc(c.room||"—")+(cp?' · '+cp:'')+'</div></div>';
   rows+='<div class="drow"><div class="k">언어</div><div class="v">'+esc(c.lang||"—")+'</div></div>';
   rows+='<div class="drow"><div class="k">유의사항</div><div class="v note">'+(c.notes?esc(c.notes):'—')+'</div></div>';
+  if(c.cog) rows+='<div class="drow"><div class="k">연계전공</div><div class="v">인지과학'+(c.cogKind?' · '+esc(c.cogKind):'')+(c.cogDept?' ('+esc(c.cogDept)+')':'')+'</div></div>';
   var d=document.getElementById("detail");
   d.innerHTML='<div class="dh"><div class="nm">'+esc(c.name)+(c.tentative?' <span class="dtag">예상</span>':'')+'</div>'
     +(c.prof?'<div class="pf">'+esc(c.prof)+(c.cr!==""?' · '+esc(c.cr)+'학점':'')+(c.tentative?' · 미확정(임시) 과목':'')+'</div>':'')+'</div>'
@@ -628,6 +635,7 @@ function populateFilter(){
   COURSES.forEach(function(c){if(c.group)groups[c.group]=1;if(c.building)builds[c.building]=1;});
   function ordered(map,ord){var out=[];ord.forEach(function(k){if(map[k]){out.push(k);delete map[k];}});Object.keys(map).sort().forEach(function(k){out.push(k);});return out;}
   function optgroup(label,prefix,items){if(!items.length)return;var og=document.createElement("optgroup");og.label=label;items.forEach(function(v){var o=document.createElement("option");o.value=prefix+v;o.textContent=v;og.appendChild(o);});sel.appendChild(og);}
+  if(COURSES.some(function(c){return c.cog;})){var og=document.createElement("optgroup");og.label="연계전공";var o=document.createElement("option");o.value="cog:1";o.textContent="인지과학";og.appendChild(o);sel.appendChild(og);}
   optgroup("분류","g:",ordered(groups,GORD));
   optgroup("건물","b:",ordered(builds,BORD));
   sel.value=state.group||"";
