@@ -266,7 +266,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="tabsbar" id="tabsbar" role="tablist" aria-label="시간표 목록"></div>
 
 <div class="wrap">
-  <div class="data-note" role="status"><strong>2027-1 사전 수강계획 자료</strong> · 대관현황 + UIC·신촌 편람 대조<br><span>진리관·자유관=송도, 그 외(연희관·위당관·빌링슬리관·대우관·경영관 등)=신촌. 대부분 예상(미확정) 표시이며 정식 수강편람·분반 확인 전이라 변경될 수 있습니다. 상단 필터에서 분류·건물·인지과학 연계전공으로 추려 볼 수 있어요.</span></div>
+  <div class="data-note" role="status"><strong>2027-1 사전 수강계획 자료</strong> · 대관현황 + UIC·신촌 편람 대조<br><span>진리관·자유관=송도, 그 외(연희관·위당관·빌링슬리관·대우관·경영관 등)=신촌. 대부분 예상(미확정) 표시이며 정식 수강편람·분반 확인 전이라 변경될 수 있습니다. 상단 필터에서 분류·건물·인지과학 연계전공·IID·CDM 인정교과목으로 추려 볼 수 있어요.</span></div>
   <div class="cal-scroll"><div class="cal" id="cal"></div></div>
   <div class="empty-hint" id="emptyHint" hidden></div>
 </div>
@@ -326,6 +326,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="data-biz.js"></script>
 <script src="data-uic.js"></script>
 <script src="data-add.js"></script>
+<script src="data-jinB.js"></script>
 <script src="data-cog.js"></script>
 <script>
 (function(){
@@ -358,7 +359,12 @@ Object.defineProperty(state,"mine",{
 try{var extra=JSON.parse(localStorage.getItem(EXTRA)||"[]");if(Array.isArray(extra))extra.forEach(function(c){if(c&&c.name&&!COURSES.some(function(x){return cid(x)===cid(c)}))COURSES.push(c)});}catch(e){}
 saveDB();
 
-/* normalize the whole pool once: campus rule, unified 인지과학 tag, de-duplicate */
+/* IID·CDM 인정교과목(학정번호 기준) · 커리큘럼 차트 반영 */
+var IID_SET={"CTM1001":1,"CTM1002":1,"CTM1004":1,"CDM1011":1,"CTM2002":1,"CTM2003":1,"CTM2005":1,"CTM2009":1,"CTM2010":1,"CTM2011":1,"CTM2012":1,"CTM2014":1,"CTM2015":1,"CTM2016":1,"CTM2017":1,"CTM2018":1,"CTM2020":1,"CTM2994":1,"IID2017":1,"IID2019":1,"CTM3001":1,"CTM3006":1,"CTM3007":1,"CTM3010":1,"CTM3011":1,"CTM3012":1,"CTM3013":1,"CTM3014":1,"CTM3015":1,"CTM3016":1,"CTM3017":1,"CTM3018":1,"CTM3019":1,"CTM3020":1,"CTM3021":1,"CTM3022":1,"CTM3024":1,"CTM3025":1,"CTM3026":1,"CTM3027":1,"IID3017":1,"IID3018":1,"IID3019":1,"TAP3001":1,"QRM3001":1,"STP3007":1,"TAP4001":1};
+var CDM_SET={"CDM1001":1,"CDM1003":1,"CDM1011":1,"TAP1003":1,"CDM2001":1,"CDM2002":1,"CDM2003":1,"CDM2004":1,"CDM2005":1,"CDM2006":1,"CDM2007":1,"CDM2008":1,"CDM2009":1,"CDM2010":1,"CDM2011":1,"CDM2012":1,"CDM2100":1,"IID2019":1,"DSN2104":1,"ASP2103":1,"CDM3001":1,"CDM3002":1,"CDM3003":1,"CDM3005":1,"CDM3006":1,"CDM3007":1,"CDM3008":1,"CDM3009":1,"CDM3010":1,"CDM3012":1,"CDM3014":1,"CDM3015":1,"CDM3016":1,"TAP3001":1,"DSN3122":1,"DSN3135":1,"CDM4003":1,"CDM4004":1,"CDM4006":1,"CDM4008":1,"CDM4009":1,"CDM4010":1,"CDM4011":1,"CDM4012":1,"TAP4001":1,"TAP4003":1,"CTM4005":1,"SDC4002":1,"DSN4116":1};
+function baseCode(c){var m=(c.code||"").match(/^[A-Za-z]+\d+/);return m?m[0].toUpperCase():"";}
+
+/* normalize the whole pool once: campus rule, unified 인지과학 tag, IID·CDM 인정교과목, de-duplicate */
 function normalizeData(){
   if(typeof COURSES==="undefined"||!Array.isArray(COURSES))return;
   COURSES.forEach(function(c){
@@ -372,10 +378,15 @@ function normalizeData(){
       if(!c.cogDept) c.cogDept=c.cogsci_dept||"";
       if(/인지과학/.test(c.group||"")) c.group="";
     }
+    /* IID·CDM 인정교과목: 학정번호(기본코드) 기준으로 태그(복수 가능) */
+    var bc=baseCode(c), tracks=[];
+    if(IID_SET[bc]) tracks.push("IID");
+    if(CDM_SET[bc]) tracks.push("CDM");
+    c.tracks=tracks;
   });
   /* de-dup: 같은 건물·과목명·시간 패턴이면 학정번호/교수 정보가 있는 쪽을 남김 */
   function sig(c){var s=(c.slots||[]).map(function(x){return x.d+(x.p||[]).join(",")}).sort().join("|");
-    return (c.building||"")+"§"+(c.name||"").replace(/\s+/g,"").toLowerCase()+"§"+s;}
+    return (c.building||"")+"§"+(c.room||"")+"§"+(c.name||"").replace(/\s+/g,"").toLowerCase()+"§"+s;}
   function score(c){return (c.code?2:0)+(c.prof?1:0);}
   var keep=[],by={};
   COURSES.forEach(function(c){var k=sig(c),prev=by[k];
@@ -469,6 +480,7 @@ function renderList(){
         var kind=state.group.slice(0,2), val=state.group.slice(2);
         if(kind==="g:"){ if((c.group||"")!==val) return false; }
         else if(kind==="b:"){ if((c.building||"")!==val) return false; }
+        else if(kind==="t:"){ if(!(c.tracks&&c.tracks.indexOf(val)>=0)) return false; }
       }
     }
     if(q){
@@ -581,6 +593,7 @@ function openDetail(id){
   rows+='<div class="drow"><div class="k">언어</div><div class="v">'+esc(c.lang||"—")+'</div></div>';
   rows+='<div class="drow"><div class="k">유의사항</div><div class="v note">'+(c.notes?esc(c.notes):'—')+'</div></div>';
   if(c.cog) rows+='<div class="drow"><div class="k">연계전공</div><div class="v">인지과학'+(c.cogKind?' · '+esc(c.cogKind):'')+(c.cogDept?' ('+esc(c.cogDept)+')':'')+'</div></div>';
+  if(c.tracks&&c.tracks.length) rows+='<div class="drow"><div class="k">인정교과목</div><div class="v">'+c.tracks.map(esc).join(' · ')+'</div></div>';
   var d=document.getElementById("detail");
   d.innerHTML='<div class="dh"><div class="nm">'+esc(c.name)+(c.tentative?' <span class="dtag">예상</span>':'')+'</div>'
     +(c.prof?'<div class="pf">'+esc(c.prof)+(c.cr!==""?' · '+esc(c.cr)+'학점':'')+(c.tentative?' · 미확정(임시) 과목':'')+'</div>':'')+'</div>'
@@ -694,6 +707,9 @@ function populateFilter(){
   function ordered(map,ord){var out=[];ord.forEach(function(k){if(map[k]){out.push(k);delete map[k];}});Object.keys(map).sort().forEach(function(k){out.push(k);});return out;}
   function optgroup(label,prefix,items){if(!items.length)return;var og=document.createElement("optgroup");og.label=label;items.forEach(function(v){var o=document.createElement("option");o.value=prefix+v;o.textContent=v;og.appendChild(o);});sel.appendChild(og);}
   if(COURSES.some(function(c){return c.cog;})){var og=document.createElement("optgroup");og.label="연계전공";var o=document.createElement("option");o.value="cog:1";o.textContent="인지과학";og.appendChild(o);sel.appendChild(og);}
+  var tHas={IID:0,CDM:0};COURSES.forEach(function(c){if(c.tracks){if(c.tracks.indexOf("IID")>=0)tHas.IID++;if(c.tracks.indexOf("CDM")>=0)tHas.CDM++;}});
+  var tItems=[];if(tHas.IID)tItems.push("IID");if(tHas.CDM)tItems.push("CDM");
+  optgroup("전공 인정교과목","t:",tItems);
   optgroup("분류","g:",ordered(groups,GORD));
   optgroup("건물","b:",ordered(builds,BORD));
   sel.value=state.group||"";
