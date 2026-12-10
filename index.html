@@ -91,6 +91,8 @@ button{font-family:inherit;cursor:pointer}
 .blk.b3{background:#fbefcf} .blk.b4{background:#d4efe9} .blk.b5{background:#e9ddf6}
 .blk.b6{background:#fde3d2} .blk.b7{background:#e4e6eb}
 .blk.tent{outline:1.5px dashed rgba(70,75,85,.45);outline-offset:-3px}
+.blk.prev{opacity:.72;box-shadow:inset 0 0 0 1.6px var(--accent);background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 5px,transparent 5px 10px)}
+.blk .pvtag{position:absolute;top:1px;right:3px;font-size:.5rem;font-weight:800;color:var(--accent);letter-spacing:-.02em}
 .blk .m{color:#3a3f48;opacity:1}
 .empty-hint{text-align:center;color:var(--muted);font-size:.85rem;padding:2.4rem 1rem;line-height:1.6}
 .empty-hint b{color:var(--fg)}
@@ -103,7 +105,7 @@ button{font-family:inherit;cursor:pointer}
   border-radius:18px 18px 0 0;box-shadow:var(--shadow);
   max-height:92vh;display:flex;flex-direction:column;
   transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
-  padding-bottom:env(safe-area-inset-bottom,0px)}
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 3.6rem)}
 .sheet.on{transform:translateY(0)}
 .grab{width:38px;height:4px;border-radius:3px;background:var(--border);margin:.6rem auto .2rem}
 .sheet-h{display:flex;align-items:center;gap:.6rem;padding:.3rem 1rem .6rem}
@@ -155,6 +157,10 @@ button{font-family:inherit;cursor:pointer}
 .add-btn{border:none;background:var(--accent);color:var(--accent-fg);border-radius:999px;
   padding:.5rem 1.2rem;font-size:.86rem;font-weight:700}
 .add-btn.in{background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.prev-btn{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.5rem 1rem;font-size:.86rem;font-weight:700}
+.prev-btn.on{background:var(--accent-weak)}
+.notime{font-size:.8rem;color:var(--faint);font-weight:600;padding:.35rem 0;display:inline-block}
+.noprof{color:var(--faint);font-weight:500}
 .no-res{text-align:center;color:var(--muted);padding:2.5rem 1rem;font-size:.9rem}
 
 /* manual add form */
@@ -182,7 +188,7 @@ button{font-family:inherit;cursor:pointer}
 .slot-del:hover{color:var(--accent)}
 .more{border:none;background:transparent;color:var(--accent);font-weight:700;font-size:.85rem;
   display:inline-flex;align-items:center;gap:.35rem;padding:.3rem 0}
-.form-foot{display:flex;justify-content:flex-end;margin-top:.4rem}
+.form-foot{display:flex;justify-content:center;margin-top:.6rem}
 .save{border:none;background:var(--accent);color:var(--accent-fg);border-radius:10px;
   padding:.6rem 1.6rem;font-size:.92rem;font-weight:700}
 .save:disabled{opacity:.45}
@@ -260,7 +266,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="tabsbar" id="tabsbar" role="tablist" aria-label="시간표 목록"></div>
 
 <div class="wrap">
-  <div class="data-note" role="status"><strong>대관현황 사전 자료</strong> · 2027년 3월 8~14일 · 87개 공간 조회 · 354개 선택 항목<br><span>신촌 5개 건물·진리관 B 대관 자료에 2027-1 UIC 공통·기초 교양 편람(자유관 A·진리관 A, 455개)과 경영관 참고 과목(23개)을 더했습니다. 편람·경영 과목은 코드 기준 분류이며 예상 표시, 정식 수강편람·분반 확인 전이라 변경될 수 있습니다.</span></div>
+  <div class="data-note" role="status"><strong>2027-1 사전 수강계획 자료</strong> · 대관현황 + UIC·신촌 편람 대조<br><span>진리관·자유관=송도, 그 외(연희관·위당관·빌링슬리관·대우관·경영관 등)=신촌. 대부분 예상(미확정) 표시이며 정식 수강편람·분반 확인 전이라 변경될 수 있습니다. 상단 필터에서 분류·건물·인지과학 연계전공으로 추려 볼 수 있어요.</span></div>
   <div class="cal-scroll"><div class="cal" id="cal"></div></div>
   <div class="empty-hint" id="emptyHint" hidden></div>
 </div>
@@ -319,6 +325,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="data.js"></script>
 <script src="data-biz.js"></script>
 <script src="data-uic.js"></script>
+<script src="data-add.js"></script>
 <script src="data-cog.js"></script>
 <script>
 (function(){
@@ -343,13 +350,41 @@ function save(){saveDB();}
 function clone(c){return JSON.parse(JSON.stringify(c));}
 
 /* state.mine always points at the active timetable's courses, so existing code is unchanged */
-var state={filterCampus:"", query:"", group:""};
+var state={filterCampus:"", query:"", group:"", preview:[]};
 Object.defineProperty(state,"mine",{
   get:function(){return activeTable().courses;},
   set:function(v){activeTable().courses=v;}
 });
 try{var extra=JSON.parse(localStorage.getItem(EXTRA)||"[]");if(Array.isArray(extra))extra.forEach(function(c){if(c&&c.name&&!COURSES.some(function(x){return cid(x)===cid(c)}))COURSES.push(c)});}catch(e){}
 saveDB();
+
+/* normalize the whole pool once: campus rule, unified 인지과학 tag, de-duplicate */
+function normalizeData(){
+  if(typeof COURSES==="undefined"||!Array.isArray(COURSES))return;
+  COURSES.forEach(function(c){
+    /* 진리관/자유관 → 송도, 나머지 → 신촌 */
+    var loc=(c.building||"")+" "+(c.room||"");
+    c.campus=(loc.indexOf("진리관")>=0||loc.indexOf("자유관")>=0)?"송도":"신촌";
+    /* 인지과학 연계전공: cogsci 플래그·그룹 라벨을 하나의 cog 태그로 통합 */
+    if(c.cogsci||/인지과학/.test(c.group||"")){
+      c.cog=true;
+      if(!c.cogKind) c.cogKind=c.cogsci_type||"";
+      if(!c.cogDept) c.cogDept=c.cogsci_dept||"";
+      if(/인지과학/.test(c.group||"")) c.group="";
+    }
+  });
+  /* de-dup: 같은 건물·과목명·시간 패턴이면 학정번호/교수 정보가 있는 쪽을 남김 */
+  function sig(c){var s=(c.slots||[]).map(function(x){return x.d+(x.p||[]).join(",")}).sort().join("|");
+    return (c.building||"")+"§"+(c.name||"").replace(/\s+/g,"").toLowerCase()+"§"+s;}
+  function score(c){return (c.code?2:0)+(c.prof?1:0);}
+  var keep=[],by={};
+  COURSES.forEach(function(c){var k=sig(c),prev=by[k];
+    if(!prev){by[k]=c;keep.push(c);}
+    else if(score(c)>score(prev)){var i=keep.indexOf(prev);if(i>=0)keep[i]=c;by[k]=c;}
+  });
+  COURSES.length=0;Array.prototype.push.apply(COURSES,keep);
+}
+normalizeData();
 
 /* ----- helpers ----- */
 function hourLabel(h){
@@ -386,10 +421,19 @@ function courseIntervals(c){
   var out=[];(c.slots||[]).forEach(function(s){if(!s.p||!s.p.length)return;var periods=Array.from(new Set(s.p)).sort(function(a,b){return a-b});var a=periods[0],last=a;for(var i=1;i<periods.length;i++){if(periods[i]!==last+1){out.push({d:s.d,a:(a+8)*60,b:(last+9)*60});a=periods[i];}last=periods[i];}out.push({d:s.d,a:(a+8)*60,b:(last+9)*60});});return out;
 }
 function daysShown(){var used={};state.mine.forEach(function(c){courseIntervals(c).forEach(function(s){used[s.d]=1;});});var out=DAYS.slice(0,5);if(used["토"])out.push("토");if(used["일"])out.push("일");return out;}
+function previewCourses(){
+  return state.preview.map(function(id){return COURSES.find(function(x){return cid(x)===id;});})
+    .filter(function(c){return c && !state.mine.some(function(x){return cid(x)===cid(c);});});
+}
 function renderCal(){
-  var cal=document.getElementById("cal"),hint=document.getElementById("emptyHint"),days=daysShown();var nDays=days.length;
-  var mn=9*60,mx=19*60,all=[];
-  state.mine.forEach(function(c){courseIntervals(c).forEach(function(s){mn=Math.min(mn,Math.floor(s.a/60)*60);mx=Math.max(mx,Math.ceil(s.b/60)*60);all.push({c:c,d:s.d,a:s.a,b:s.b})})});
+  var cal=document.getElementById("cal"),hint=document.getElementById("emptyHint");
+  var all=[];
+  state.mine.forEach(function(c){courseIntervals(c).forEach(function(s){all.push({c:c,d:s.d,a:s.a,b:s.b,preview:false})})});
+  previewCourses().forEach(function(c){courseIntervals(c).forEach(function(s){all.push({c:c,d:s.d,a:s.a,b:s.b,preview:true})})});
+  var used={};all.forEach(function(b){used[b.d]=1;});
+  var days=DAYS.slice(0,5);if(used["토"])days.push("토");if(used["일"])days.push("일");var nDays=days.length;
+  var mn=9*60,mx=19*60;
+  all.forEach(function(b){mn=Math.min(mn,Math.floor(b.a/60)*60);mx=Math.max(mx,Math.ceil(b.b/60)*60);});
   var nRows=(mx-mn)/10;cal.style.gridTemplateColumns="3rem repeat("+nDays+",minmax(72px,1fr)) 3.3rem";cal.style.gridTemplateRows="auto repeat("+nRows+",9px)";
   var html='<div class="corner"></div>';days.forEach(function(d){html+='<div class="chead">'+d+'</div>';});html+='<div class="corner"></div>';
   for(var t=mn;t<mx;t+=60){var row=(t-mn)/10+2,p=t/60-8;
@@ -399,9 +443,18 @@ function renderCal(){
   }
   days.forEach(function(day,di){var list=all.filter(function(b){return b.d===day}).sort(function(a,b){return a.a-b.a||a.b-b.b});var lanes=[];list.forEach(function(b){var lane=lanes.findIndex(function(z){return z<=b.a});if(lane<0){lane=lanes.length;lanes.push(b.b);}else lanes[lane]=b.b;b.lane=lane;});var count=Math.max(1,lanes.length);
     list.forEach(function(b){var c=b.c,r1=Math.floor((b.a-mn)/10)+2,r2=Math.ceil((b.b-mn)/10)+2;var w=100/count;var style="grid-column:"+(di+2)+";grid-row:"+r1+"/"+r2+";width:calc("+w+"% - 3px);margin-left:"+(w*b.lane)+"%;z-index:5;";
-      html+='<div class="blk b'+colorIdx(c)+(c.tentative?' tent':'')+'" style="'+style+'" data-id="'+esc(cid(c))+'" role="button" tabindex="0" title="'+esc(c.name+' '+day+' '+fmtMinute(b.a)+'–'+fmtMinute(b.b)+' '+c.room)+'"><span class="n">'+esc(c.name)+'</span><span class="exact">'+fmtMinute(b.a)+'–'+fmtMinute(b.b)+'</span>'+(c.room?'<span class="m">'+esc(c.room)+'</span>':'')+'</div>';
+      var cls="blk b"+colorIdx(c)+(c.tentative?' tent':'')+(b.preview?' prev':'');
+      var idattr=b.preview?' data-pid="'+esc(cid(c))+'"':' data-id="'+esc(cid(c))+'"';
+      html+='<div class="'+cls+'" style="'+style+'"'+idattr+' role="button" tabindex="0" title="'+esc(c.name+' '+day+' '+fmtMinute(b.a)+'–'+fmtMinute(b.b)+' '+c.room)+'">'+(b.preview?'<span class="pvtag">미리보기</span>':'')+'<span class="n">'+esc(c.name)+'</span><span class="exact">'+fmtMinute(b.a)+'–'+fmtMinute(b.b)+'</span>'+(c.room?'<span class="m">'+esc(c.room)+'</span>':'')+'</div>';
     });
-  });cal.innerHTML=html;hint.hidden=state.mine.length>0;if(!state.mine.length)hint.innerHTML='아직 담은 수업이 없어요.<br>오른쪽 위 <b>+</b>로 강의 목록을 열거나 <b>직접 추가</b>하세요.';
+  });cal.innerHTML=html;
+  var empty=!state.mine.length&&!state.preview.length;
+  hint.hidden=!empty;if(empty)hint.innerHTML='아직 담은 수업이 없어요.<br>오른쪽 위 <b>+</b>로 강의 목록을 열거나 <b>직접 추가</b>하세요.';
+}
+function togglePreview(id){
+  var i=state.preview.indexOf(id);
+  if(i>=0) state.preview.splice(i,1); else state.preview.push(id);
+  renderCal(); renderList();
 }
 
 /* ----- course list ----- */
@@ -430,6 +483,7 @@ function renderList(){
   var html="";
   res.forEach(function(c){
     var cp=campusOf(c), id=cid(c), added=mineIds[id];
+    var hasTime=courseIntervals(c).length>0, inPrev=state.preview.indexOf(id)>=0;
     var meta=[];
     if(c.y) meta.push(esc(c.y)+"학년");
     if(c.cr!=="") meta.push(esc(c.cr)+"학점");
@@ -439,13 +493,17 @@ function renderList(){
       +(cp?'<span class="camp '+(cp==="송도"?"songdo":"sinchon")+'">'+cp+'</span>':'');
     html+='<div class="card">'
       +'<div class="top"><div><div class="nm">'+esc(c.name)+'</div>'
-        +(c.prof?'<div class="pf">'+esc(c.prof)+'</div>':'')
+        +'<div class="pf">'+(c.prof?esc(c.prof):'<span class="noprof">교수 미정</span>')+'</div>'
         +'</div><div class="badges">'+badges+'</div></div>'
       +'<div class="rows">'+esc(c.time||"")+(c.room?'<br><span class="r">'+esc(c.room)+'</span>':'')+'</div>'
       +(meta.length?'<div class="meta">'+meta.map(function(m){return '<span>'+m+'</span>';}).join("")+'</div>':'')
       +(c.notes?'<div class="notice">Notice: '+esc(c.notes)+'</div>':'')
-      +'<div class="act"><button class="add-btn'+(added?' in':'')+'" data-id="'+esc(id)+'" type="button">'
-        +(added?'담긴 수업 ✓':'시간표에 담기')+'</button></div>'
+      +(!hasTime
+        ? '<div class="act"><span class="notime">시간 미정 · 담기 불가</span></div>'
+        : added
+          ? '<div class="act"><button class="add-btn in" data-id="'+esc(id)+'" type="button">담긴 수업 ✓</button></div>'
+          : '<div class="act"><button class="prev-btn'+(inPrev?' on':'')+'" data-id="'+esc(id)+'" type="button">'+(inPrev?'미리보기 해제':'담아보기')+'</button>'
+            +'<button class="add-btn" data-id="'+esc(id)+'" type="button">시간표에 담기</button></div>')
       +'</div>';
   });
   el.innerHTML=html;
@@ -575,7 +633,7 @@ function renderTabs(){
   h+='<button class="tadd" id="addTab" type="button">＋ 새 시간표</button>';
   el.innerHTML=h;
 }
-function switchTable(i){if(i===db.active)return;db.active=i;saveDB();renderTabs();renderCal();renderList();}
+function switchTable(i){if(i===db.active)return;db.active=i;state.preview=[];saveDB();renderTabs();renderCal();renderList();}
 function newTable(){
   var n=prompt("새 시간표 이름",defaultName());if(n===null)return;
   n=(n||"").trim()||defaultName();
@@ -610,7 +668,7 @@ function setHeads(){
 function toggleMine(id){
   var has=state.mine.some(function(x){return cid(x)===id;});
   if(has){ state.mine=state.mine.filter(function(x){return cid(x)!==id;}); toast("뺐어요"); }
-  else{ var c=COURSES.find(function(x){return cid(x)===id;}); if(c){state.mine.push(clone(c)); toast("담았어요");} }
+  else{ var c=COURSES.find(function(x){return cid(x)===id;}); if(c){state.mine.push(clone(c)); var pi=state.preview.indexOf(id); if(pi>=0)state.preview.splice(pi,1); toast("담았어요");} }
   save(); renderCal(); renderList(); renderTabs();
 }
 
@@ -666,6 +724,7 @@ document.getElementById("groupSel").addEventListener("change",function(){
   state.group=this.value; this.classList.toggle("act",!!this.value); renderList();
 });
 document.getElementById("list").addEventListener("click",function(e){
+  var pv=e.target.closest(".prev-btn"); if(pv){ togglePreview(pv.getAttribute("data-id")); return; }
   var b=e.target.closest(".add-btn"); if(!b)return;
   toggleMine(b.getAttribute("data-id"));
 });
@@ -678,11 +737,15 @@ document.getElementById("saveBtn").addEventListener("click",function(){
   state.mine.push(c); save(); renderCal(); renderTabs(); closeSheet(2); toast("추가했어요");
 });
 document.getElementById("cal").addEventListener("click",function(e){
-  var b=e.target.closest(".blk"); if(!b)return; openDetail(b.getAttribute("data-id"));
+  var b=e.target.closest(".blk"); if(!b)return;
+  if(b.classList.contains("prev")){ togglePreview(b.getAttribute("data-pid")); return; }
+  openDetail(b.getAttribute("data-id"));
 });
 document.getElementById("cal").addEventListener("keydown",function(e){
   var b=e.target.closest(".blk"); if(!b)return;
-  if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(b.getAttribute("data-id"));}
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();
+    if(b.classList.contains("prev")){togglePreview(b.getAttribute("data-pid"));return;}
+    openDetail(b.getAttribute("data-id"));}
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closeDetail();closeSheet(1);closeSheet(2);}
